@@ -25,6 +25,9 @@ const go=()=>{let h=location.hash.slice(1)||'home',v=views.find(x=>x.dataset.v==
 const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;$('bar').style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`;$('hd').classList.toggle('on',scrollY>8);
   const c=views.some(x=>!x.hidden&&['contact','order'].includes(x.dataset.v)),f=document.querySelector('footer').getBoundingClientRect().top<innerHeight-60;$('fab').classList.toggle('off',c||f||scrollY<420);
   if(steps.length&&!views.find(x=>x.dataset.v==='process').hidden){let k=0;$$('.step').forEach((s,i)=>{if(s.getBoundingClientRect().top<240)k=i});$$('#sbn a').forEach((a,i)=>{if(i!==k)a.removeAttribute('aria-current');else if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','step');const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}})}};
+/* video cards: one plays at a time, with sound, and stops when you leave the page */
+const vcs=$$('.vc video');vcs.forEach(v=>{const w=v.parentNode;w.querySelector('.pl').onclick=()=>{v.controls=true;w.classList.add('on');v.muted=false;v.play().catch(()=>{});v.focus()};v.onplay=()=>vcs.forEach(o=>o!==v&&o.pause());v.onended=()=>{w.classList.remove('on');v.controls=false;v.load()}});
+addEventListener('hashchange',()=>vcs.forEach(v=>v.pause()));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();go()}});
 $('mb').onclick=()=>{$$('#menu [data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});$('menu').showModal();$('menu').scrollTop=0};$('mx').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 $('sv').onclick=()=>{const o=$('sub').hidden;$('sub').hidden=!o;$('sv').setAttribute('aria-expanded',o)};
