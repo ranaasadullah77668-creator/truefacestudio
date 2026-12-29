@@ -118,7 +118,7 @@ header .rt{display:flex;gap:9px;align-items:center}header .btn{min-height:46px;p
 
 /* about */
 .me{position:relative;width:min(100%,480px)}
-.me .ph{position:relative;padding:0 9% 0 0}.me .ph::before{content:"";position:absolute;right:0;top:9%;width:50%;height:91%;background:var(--hot);border-radius:0 999px 999px 0}
+.me .ph{position:relative;padding:0 9% 0 0}.me .ph::before{content:"";position:absolute;right:0;top:9%;width:50%;height:91%;background:var(--ink);border-radius:0 999px 999px 0}
 .me img{position:relative;width:100%;border-radius:28%/23.2%}
 .me .bdg{position:absolute;left:5%;top:5%;width:62px;height:62px;border-radius:50%;background:var(--hot);display:grid;place-items:center}.bdg svg{width:32px;height:32px}.bdg path{fill:var(--ink)}
 .me figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font-weight:600;font-size:20px;letter-spacing:-.03em}.me figcaption span{font-weight:400;font-size:15px;color:var(--mute);letter-spacing:0}
