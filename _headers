@@ -1,0 +1,19 @@
+# keep pictures and fonts in the visitor's browser, so the next visit is quick
+/ads/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/sm/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/xs/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/reel/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/turn/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/menu/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/video/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
