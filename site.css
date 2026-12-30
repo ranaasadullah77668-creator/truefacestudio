@@ -41,22 +41,22 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}button{font:inherit
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}@keyframes rise{from{opacity:.15;transform:translateY(34px)}}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}@keyframes rise{from{transform:translateY(34px)}}}}
 
 /* loading screen: a coin, half orange cord and half chrome, rolls in, gets cut down the middle, and the halves become the logo */
-#intro{position:fixed;inset:0;z-index:60;background:var(--ink);color:#faf8f3;display:grid;place-items:center;pointer-events:none;animation:lo-out .65s 2.15s cubic-bezier(.7,0,.2,1) forwards}
+#intro{position:fixed;inset:0;z-index:60;background:var(--ink);color:#faf8f3;display:grid;place-items:center;pointer-events:none;animation:lo-out .27s .90s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes lo-out{to{transform:translateY(-101%);visibility:hidden}}
 #intro>div{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px);font-weight:500;font-size:clamp(40px,8.5vw,84px);letter-spacing:-.055em;line-height:1.15;text-align:center}
 #intro svg{width:clamp(168px,29vh,250px);height:auto;overflow:visible}
-#intro .coin{transform-origin:32px 32px;animation:lo-roll .68s cubic-bezier(.16,.8,.3,1) both}
+#intro .coin{transform-origin:32px 32px;animation:lo-roll .29s cubic-bezier(.16,.8,.3,1) both}
 @keyframes lo-roll{from{transform:translateX(-46px) rotate(-420deg) scale(.45);opacity:0}25%{opacity:1}}
-#intro .l{animation:lo-l .6s .98s cubic-bezier(.25,1.9,.45,1) both}#intro .r{animation:lo-r .6s .98s cubic-bezier(.25,1.9,.45,1) both}
+#intro .l{animation:lo-l .25s .41s cubic-bezier(.25,1.9,.45,1) both}#intro .r{animation:lo-r .25s .41s cubic-bezier(.25,1.9,.45,1) both}
 @keyframes lo-l{from{transform:translate(2px,4px)}}@keyframes lo-r{from{transform:translate(-2px,-4px)}}
-#intro .cut{stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:.55 2;stroke-dashoffset:.56;animation:lo-cut .32s .74s cubic-bezier(.5,0,.4,1) both}
+#intro .cut{stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:.55 2;stroke-dashoffset:.56;animation:lo-cut .13s .31s cubic-bezier(.5,0,.4,1) both}
 @keyframes lo-cut{from{stroke-dashoffset:.56}to{stroke-dashoffset:-1.05}}
-#intro .sp{opacity:0;animation:lo-sp .55s .95s cubic-bezier(.1,.7,.3,1)}
+#intro .sp{opacity:0;animation:lo-sp .23s .40s cubic-bezier(.1,.7,.3,1)}
 @keyframes lo-sp{from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
-#intro span{display:block;overflow:hidden;padding:0 .12em .1em;animation:lo-name .55s 1.2s cubic-bezier(.2,.9,.2,1) both}
+#intro span{display:block;overflow:hidden;padding:0 .12em .1em;animation:lo-name .23s .50s cubic-bezier(.2,.9,.2,1) both}
 @keyframes lo-name{from{transform:translateY(34px);opacity:0}}
 .seen #intro{display:none}
 
@@ -334,3 +334,5 @@ footer h2{font-size:clamp(82px,16vw,236px);letter-spacing:-.07em;line-height:.9;
 header nav a{white-space:nowrap}@media(max-width:1180px){header nav{gap:17px}header nav a{font-size:15px}}
 
 #mb i{box-shadow:0 6px var(--ink),0 12px var(--ink);transform:translateY(-6px)}#mb{cursor:pointer}
+
+.sec sup{color:var(--mute)!important;opacity:1!important}
