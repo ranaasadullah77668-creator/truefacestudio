@@ -16,7 +16,7 @@ const chips=(id,list,on,fn)=>{const b=$(id);if(list)b.innerHTML=list.map((t,i)=>
 
 /* pages */
 const views=$$('[data-v]'),SVC=['image-ads','video-ads','ugc-ads','new-versions'];
-const go=()=>{let h=location.hash.slice(1)||'home',v=views.find(x=>x.dataset.v===h),t=null;
+const go=()=>{let h=location.hash.slice(1)||'home';if(h==='resume')h='about';let v=views.find(x=>x.dataset.v===h),t=null;
   if(!v){t=$(h);v=t&&t.closest('[data-v]')||views[0]}
   views.forEach(x=>x.hidden=x!==v);const n=SVC.includes(v.dataset.v)?'services':v.dataset.v==='order'?'plans':v.dataset.v;
   $$('header nav a,#menu li>a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -222,8 +222,6 @@ const oC=()=>chips('oc',OP.map(o=>o[0]+' $'+o[1]),op,i=>{op=i;oU()});
 oC();oU();['on','ol','oo'].forEach(i=>$(i).oninput=()=>{$('ot').textContent='';oU()});$('of').onsubmit=e=>e.preventDefault();
 $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{op=+a.dataset.plan;oC();oU()}));
 [$('oe'),$('ow')].forEach(b=>b.onclick=e=>{if(!$('on').value.trim()){e.preventDefault();$('ot').className='note bad';$('ot').textContent='Tell us what your product is first.';$('on').focus();return}$('ot').className='note ok';$('ot').innerHTML='<b>Did you add your photos and press send?</b> We’ll reply within 24 hours. Our address: ';$('ot').append(ME.email)});
-/* resume: a normal download on the live site; inside Claude's preview the file has to be saved through Claude */
-$('cvd').onclick=async e=>{if(!window.claude?.use)return;e.preventDefault();const o=$('cvo');o.textContent='Getting the PDF ready…';try{const d=await claude.use('downloads');if(!d)throw 0;const r=await fetch('cv/resume.txt');const b=Uint8Array.from(atob((await r.text()).trim()),x=>x.charCodeAt(0));await d.save({filename:'Rana Asad Resume.pdf',data:new Blob([b],{type:'application/pdf'})});o.textContent=''}catch(x){o.textContent='The PDF can’t be saved from this preview. It will work on the live website.'}};
 /* slow internet: try a failed picture again, up to five times, and load the pictures of an open page before you scroll to them */
 const again=i=>{const n=+(i.dataset.try||0);if(n>4)return;i.dataset.try=n+1;i.classList.add('wait');setTimeout(()=>{const u=i.getAttribute('src');i.loading='eager';i.removeAttribute('src');i.src=u},500*2**n)};
 addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.getAttribute('src'))again(e.target)},true);
